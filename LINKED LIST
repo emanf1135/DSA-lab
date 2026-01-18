@@ -1,0 +1,140 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Task {
+    string name;
+    bool done;
+    Task* next;
+};
+
+Task* head = NULL;
+
+int main() {
+    int choice;
+
+    while (true) {
+        cout << "\n1 Add Task";
+        cout << "\n2 Show Tasks";
+        cout << "\n3 Mark Complete";
+        cout << "\n4 Delete Task";
+        cout << "\n5 Update Task";
+        cout << "\n6 Search Task";
+        cout << "\n7 Exit\n";
+        cin >> choice;
+
+        if (choice == 1) {
+            Task* n = new Task;
+            cin.ignore();
+            cout << "Task likho: ";
+            getline(cin, n->name);
+            n->done = false;
+            n->next = NULL;
+
+            if (head == NULL) {
+                head = n;
+            } else {
+                Task* t = head;
+                while (t->next != NULL)
+                    t = t->next;
+                t->next = n;
+            }
+        }
+
+        else if (choice == 2) {
+            Task* t = head;
+            int i = 1;
+            while (t != NULL) {
+                cout << i << ". " << t->name;
+                if (t->done) cout << " [Completed]";
+                else cout << " [Pending]";
+                cout << endl;
+                t = t->next;
+                i++;
+            }
+        }
+
+        else if (choice == 3) {
+            int pos;
+            cout << "Task number do: ";
+            cin >> pos;
+
+            Task* t = head;
+            int i = 1;
+            while (t != NULL && i < pos) {
+                t = t->next;
+                i++;
+            }
+            if (t != NULL)
+                t->done = true;
+        }
+
+        else if (choice == 4) {
+            int pos;
+            cout << "Task number do: ";
+            cin >> pos;
+
+            if (pos == 1 && head != NULL) {
+                Task* temp = head;
+                head = head->next;
+                delete temp;
+            } else {
+                Task* prev = head;
+                Task* curr = head->next;
+                int i = 2;
+
+                while (curr != NULL && i < pos) {
+                    prev = curr;
+                    curr = curr->next;
+                    i++;
+                }
+                if (curr != NULL) {
+                    prev->next = curr->next;
+                    delete curr;
+                }
+            }
+        }
+
+        else if (choice == 5) {
+            int pos;
+            cout << "Task number do: ";
+            cin >> pos;
+            cin.ignore();
+
+            Task* t = head;
+            int i = 1;
+            while (t != NULL && i < pos) {
+                t = t->next;
+                i++;
+            }
+            if (t != NULL) {
+                cout << "Naya task likho: ";
+                getline(cin, t->name);
+            }
+        }
+
+        else if (choice == 6) {
+            string s;
+            cin.ignore();
+            cout << "Task naam do: ";
+            getline(cin, s);
+
+            Task* t = head;
+            int i = 1;
+            while (t != NULL) {
+                if (t->name == s) {
+                    cout << "Task mil gaya at number " << i << endl;
+                    break;
+                }
+                t = t->next;
+                i++;
+            }
+        }
+
+        else if (choice == 7) {
+            break;
+        }
+    }
+
+    return 0;
+}
